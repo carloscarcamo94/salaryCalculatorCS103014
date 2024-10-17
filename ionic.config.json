@@ -1,0 +1,7 @@
+{
+  "name": "salaryCalculatorCS103014",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
