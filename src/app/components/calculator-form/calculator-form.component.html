@@ -1,0 +1,52 @@
+
+<form [formGroup]="salaryForm" (ngSubmit)="calculateSalary()">
+  <ion-item lines="none">
+    <ion-input
+    type="number"
+    formControlName="grossSalary"
+    labelPlacement="floating"
+    label="Salario Bruto ($)"
+    errorText="El salario bruto es requerido">
+    </ion-input>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-select
+    formControlName="payFrequency"
+    interface="popover"
+    label="Frecuencia de pago"
+    label-placemet="Seleccione frecuencia de Pago"
+    >
+    <ion-select-option value="" disabled>
+      Seleccione la frecuencia de Pago
+    </ion-select-option>
+      <ion-select-option value="monthly">Mensual</ion-select-option>
+      <ion-select-option value="biweekly">Quincenal</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-button
+    expand="block"
+    type="submit"
+    color="secondary"
+    [disabled]="salaryForm.invalid"
+  >
+  Calcular
+  <ion-icon name="calculator-outline" slot="end"></ion-icon>
+  </ion-button>
+</form>
+
+@if(netSalary !== null) {
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Resultados</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <p>AFP: ${{ afp }}</p>
+    <p>ISSS: ${{ isss }}</p>
+    <p>ISR: ${{ isr }}</p>
+    <p>Total descuentos: ${{ discounts }}</p>
+    <p>Salario Neto: ${{ netSalary }}</p>
+  </ion-card-content>
+</ion-card>
+}
